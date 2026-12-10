@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **identifier** | **string** | SDI identifier. This is set by the SDI and is guaranteed to be unique within the SDI system. | [optional] [readonly]
 **file_name** | **string** | Xml file name. If not provided on send, it will be auto-generated. | [optional]
 **format** | **string** | SDI format (FPA12, FPR12, FSM10, ...) | [optional]
-**payload** | **string** | Xml payload. This is the actual xml content, as string. On send, it can be base64 encoded. If it&#39;s not, it will be encoded before sending. It is guaranteed to be encrypted at rest. |
+**payload** | **string** | Invoice file content, as plain XML text or Base64 of the original file bytes, as described by &#x60;encoding&#x60;. On send, it can be Base64 encoded or plain XML. Received signed files (.p7m) and XML files in an encoding other than UTF-8 are returned in Base64. It is guaranteed to be encrypted at rest. |
 **last_update** | **\DateTime** | Last update from SDI. | [optional] [readonly]
 **date_sent** | **\DateTime** | When the invoice was sent to SDI. | [optional] [readonly]
 **documents** | [**\Invoicetronic\Model\DocumentData[]**](DocumentData.md) | The invoices included in the payload. This is set by the system, based on the xml content. | [optional] [readonly]
